@@ -6,3 +6,5 @@ SilverStripe\Admin\LeftAndMain:
     - 'silverstripe/versioned-admin:client/dist/js/bundle.js'
   extra_requirements_css:
     - 'silverstripe/versioned-admin:client/dist/styles/bundle.css'
+  extra_requirements_i18n:
+    - 'silverstripe/versioned-admin:client/lang'
