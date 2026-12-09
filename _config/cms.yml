@@ -6,7 +6,3 @@ Only:
 SilverStripe\Core\Injector\Injector:
   SilverStripe\CMS\Controllers\CMSPageHistoryController:
     class: SilverStripe\VersionedAdmin\Controllers\CMSPageHistoryViewerController
-
-SilverStripe\Admin\Forms\UsedOnTable:
-  extensions:
-    - SilverStripe\VersionedAdmin\Extensions\UsedOnTableExtension
