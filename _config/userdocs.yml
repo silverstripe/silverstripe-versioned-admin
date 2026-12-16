@@ -1,0 +1,10 @@
+---
+Name: versionedadminuserdocs
+Only:
+  moduleexists: silverstripe/userdocs-admin
+---
+# The page history screen and its version forms use the doc for the history viewer
+SilverStripe\Forms\Form:
+  controller_doc_classes:
+    'SilverStripe\VersionedAdmin\Controllers\CMSPageHistoryViewerController': 'SilverStripe\VersionedAdmin\Controllers\HistoryViewerController'
+    'SilverStripe\VersionedAdmin\Controllers\HistoryViewerController': 'SilverStripe\VersionedAdmin\Controllers\HistoryViewerController'
