@@ -176,6 +176,24 @@ class HistoryViewerControllerTest extends FunctionalTest
         $this->assertInstanceOf(LeftAndMainFormRequestHandler::class, $result->getRequestHandler());
     }
 
+    public function testGetCompareFormRecord()
+    {
+        $record = $this->objFromFixture(ViewableVersionedObject::class, 'record_one');
+        $record->Title = 'Record one changed';
+        $record->write();
+
+        $controller = new HistoryViewerController();
+        $form = $controller->getCompareForm([
+            'RecordClass' => ViewableVersionedObject::class,
+            'RecordID' => $record->ID,
+            'RecordVersionFrom' => 1,
+            'RecordVersionTo' => 2,
+        ]);
+
+        $this->assertSame($record->ID, $form->getRecord()->ID);
+        $this->assertSame(2, $form->getRecord()->Version);
+    }
+
     public function testVersionFormThrowsExceptionWithoutRequest()
     {
         $this->expectException(\SilverStripe\Control\HTTPResponse_Exception::class);

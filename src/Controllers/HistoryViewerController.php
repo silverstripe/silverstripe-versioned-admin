@@ -354,6 +354,8 @@ class HistoryViewerController extends FormSchemaController
         $comparisonTransformation = DiffTransformation::create();
         $form->transform($comparisonTransformation);
         $form->loadDataFrom($recordFrom);
+        // loadDataFrom() replaces the record with the 'from' version. Set it back to the 'to' version.
+        $form->setRecord($recordTo);
         $this->removeUnrenderableFields($form);
         return $form;
     }

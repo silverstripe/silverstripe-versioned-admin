@@ -21,9 +21,15 @@
     ],
     "require": {
         "php": "^8.3",
+<<<<<<< HEAD
         "silverstripe/admin": "^4",
         "silverstripe/framework": "^7",
         "silverstripe/versioned": "^4"
+=======
+        "silverstripe/admin": "^3",
+        "silverstripe/framework": "^6.4",
+        "silverstripe/versioned": "^3.1"
+>>>>>>> 3
     },
     "require-dev": {
         "phpunit/phpunit": "^11.3",
