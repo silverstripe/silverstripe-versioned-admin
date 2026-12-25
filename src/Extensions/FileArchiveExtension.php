@@ -36,10 +36,18 @@ class FileArchiveExtension extends Extension implements ArchiveViewProvider
         $listField = ArchiveAdmin::createArchiveGridField('Files', File::class);
 
         $list = $listField->getList();
-        // Paginator reports all records even if some can't be viewed, so we filter them out here
-        $list = $list->filterByCallback(function ($item) {
-            return $item->canView();
-        });
+        // Paginator reports all records even if some can't be viewed, so we filter them out here.
+        // This needs to be done with a DataList filter rather than filterByCallback(), because that returns
+        // an ArrayList which can't be searched by GridFieldFilterHeader.
+        $hiddenIDs = [];
+        foreach ($list as $item) {
+            if (!$item->canView()) {
+                $hiddenIDs[] = $item->ID;
+            }
+        }
+        if (!empty($hiddenIDs)) {
+            $list = $list->exclude('ID', $hiddenIDs);
+        }
         $listField->setList($list);
         $listConfig = $listField->getConfig();
         $listConfig->removeComponentsByType(GridFieldRestoreAction::class);
